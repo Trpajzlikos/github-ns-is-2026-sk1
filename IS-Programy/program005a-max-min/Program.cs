@@ -117,9 +117,9 @@ if (max >= 3)
             }
             else
             {
-                // dolní polovina - dodělat doma
-                spaces = max - i;
-                stars = 2 * (i - max / 2) + 1;
+                // dolní polovina 
+                spaces = max - i - 1;
+                stars = max - (2 * spaces);
             }
             // samostatné vykreslení aktuálního řádku
             //nejprve vykreslujeme mezery
