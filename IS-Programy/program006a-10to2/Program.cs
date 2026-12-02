@@ -98,6 +98,58 @@ Console.WriteLine();
  Console.WriteLine($"Minimum: {min}");
  Console.WriteLine($"Pozice prvního minima: {posMin}");
 
+//převod maxima do binární (dvojkové) soustavy
+
+
+// Ošetření speciálních případů
+if (max == 0)
+    {
+        Console.WriteLine (" Binární zápis maxima = 0");
+    }
+else if (max < 0)
+    {
+        Console.WriteLine ("maximum je záporné číslo - nebudeme řešit");
+    }
+else
+    {
+//pracovní proměnná - abychom si nepřepsali původní hodnotu max
+        int tempMax = max; 
+
+// pole pro uložení jednotlivých zbytků - datový typ int má 32 bitů, proto velikost 32 vždy postačí
+        int[] remainders = new int [32]; 
+
+//počítadlo kolik biů (zbytky) jsme získali
+        int count = 0;
+
+// cyklus pro cyklus po dělění 2, dokud podíl neklesne na 0
+        while (tempMax > 0)
+        {
+ // určení zybtku po dělení (vždy  nebo 0 nebo 1)
+            remainders [count] = tempMax % 2;
+// celočíselné dělení 2 (posun na další řádek v binárním zápisu) 
+            tempMax = tempMax / 2;
+
+ //zvedání zbytků
+            count ++;
+        }
+
+    Console.WriteLine(); Console.WriteLine($"Binární zápis maxima: ({max}) ");
+    //vypsání zbytků na konzoli - (v reverzi:D) - od posledního k prvnímu
+    for (int i = count - 1; i >= 0; i--)
+    {
+        Console.Write(remainders[i]);
+    }
+    }
+    Console.WriteLine();
+
+
+
+
+
+
+
+
+
 
     // Dotaz směrem k uživateli na opakování
     Console.WriteLine();
