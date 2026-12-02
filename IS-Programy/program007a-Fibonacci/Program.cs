@@ -10,7 +10,7 @@ while(again.ToLower() == "a" )
     
     // Hlavička programu
     Console.WriteLine("*************************************");
-    Console.WriteLine("*******Generátor - max a min, hodiny********");
+    Console.WriteLine("*******Generátor - Fibonacci postup********");
     Console.WriteLine("*************************************");
     Console.WriteLine("*********** Natálie Slabá *************");
     Console.WriteLine("*************************************");
@@ -20,21 +20,24 @@ while(again.ToLower() == "a" )
 // Počet generovných čísel (větších než 0)
     Console.Write("Zadejte počet generovaných čísel (přirozené číslo): ");
     int n;
-    while(!int.TryParse(Console.ReadLine(), out n) || n <= 0) {
+    while(!int.TryParse(Console.ReadLine(), out n) || n <= 0) 
+    {
         Console.Write("Nezadali přirozené číslo. Zadejte počet čísel znovu: ");
     }
 
     // Načtení dolní meze
     Console.Write("Zadejte dolní mez (celé číslo): ");
     int lowerBound;
-    while(!int.TryParse(Console.ReadLine(), out lowerBound)) {
+    while(!int.TryParse(Console.ReadLine(), out lowerBound))
+    {
         Console.Write("Nezadali jste celé číslo. Zadejte dolní mez znovu: ");
     }
 
     // Načtení horní meze
     Console.Write("Zadejte horní mez (celé číslo větší nebo rovno než dolní mez): ");
     int upperBound;
-    while(!int.TryParse(Console.ReadLine(), out upperBound) || upperBound <= lowerBound) {
+    while(!int.TryParse(Console.ReadLine(), out upperBound) || upperBound <= lowerBound) 
+    {
         Console.Write("Nezadali jste celé číslo nebo je horní mez menší než dolní mez. Zadejte horní mez znovu: ");
     }
 
@@ -98,46 +101,54 @@ Console.WriteLine();
  Console.WriteLine($"Minimum: {min}");
  Console.WriteLine($"Pozice prvního minima: {posMin}");
 
-//převod maxima do binární (dvojkové) soustavy
-// Ošetření speciálních případů
-if (max == 0)
-    {
-        Console.WriteLine (" Binární zápis maxima = 0");
-    }
-else if (max < 0)
-    {
-        Console.WriteLine ("maximum je záporné číslo - nebudeme řešit");
-    }
+// Fibonacciho posloupnost podle hodnoty maxima
+Console.WriteLine();
+Console.WriteLine("==============================");
+Console.WriteLine("Fibonacciho posloupnost:");
+
+if (max <= 0)
+{
+    Console.WriteLine("Pro nekladný počet nelze posloupnost vygenerovat.");
+}
+else if (max == 1)
+{
+    Console.WriteLine("0");
+}
 else
+{
+    int pocetClenu = max;
+
+    // Omezení kvůli rozsahu datového typu long
+    if (pocetClenu > 92)
     {
-//pracovní proměnná - abychom si nepřepsali původní hodnotu max
-        int tempMax = max; 
+        Console.WriteLine("Lze vypsat nejvýše prvních 92 členů.");
+        pocetClenu = 92;
+    }
 
-// pole pro uložení jednotlivých zbytků - datový typ int má 32 bitů, proto velikost 32 vždy postačí
-        int[] remainders = new int [32]; 
+    long predchozi = 0;
+    long aktualni = 1;
 
-//počítadlo kolik biů (zbytky) jsme získali
-        int count = 0;
+    Console.WriteLine($"Počet členů: {pocetClenu}");
 
-// cyklus pro cyklus po dělění 2, dokud podíl neklesne na 0
-        while (tempMax > 0)
+    for (int i = 0; i < pocetClenu; i++)
+    {
+        Console.Write(predchozi);
+
+        if (i < pocetClenu - 1)
         {
- // určení zybtku po dělení (vždy  nebo 0 nebo 1)
-            remainders [count] = tempMax % 2;
-// celočíselné dělení 2 (posun na další řádek v binárním zápisu) 
-            tempMax = tempMax / 2;
+            Console.Write(", ");
 
- //zvedání zbytků
-            count ++;
+            long dalsi = predchozi + aktualni;
+            predchozi = aktualni;
+            aktualni = dalsi;
         }
+    }
 
-    Console.WriteLine(); Console.WriteLine($"Binární zápis maxima: ({max}) ");
-    //vypsání zbytků na konzoli - (v reverzi:D) - od posledního k prvnímu
-    for (int i = count - 1; i >= 0; i--)
-    {
-        Console.Write(remainders[i]);
-    }
-    }
+    Console.WriteLine();
+}
+
+    Console.WriteLine();
+    
     Console.WriteLine();
 
 
