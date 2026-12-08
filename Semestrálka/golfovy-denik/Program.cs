@@ -21,7 +21,7 @@ while(again.ToLower() == "a")
     Console.ResetColor();
     Console.WriteLine();
     Console.WriteLine();
-        // Počet golfových kol (1 až 100)
+        // Počet golfových kol 
     Console.Write("Zadejte počet odehraných kol (1–100): ");
     int n;
     while(!int.TryParse(Console.ReadLine(), out n) || n < 1 || n > 100)
@@ -45,7 +45,7 @@ while(again.ToLower() == "a")
         Console.ResetColor();
     }
 
-    // Meze počtu ran v jednom kole (podle zadání 55 až 110)
+    // Meze počtu ran v jednom kole 
     int lowerBound = 55;
     int upperBound = 110;
 
@@ -55,8 +55,52 @@ while(again.ToLower() == "a")
     Console.WriteLine($"Počet kol: {n}; Nejméně ran: {lowerBound}; Nejvíce ran: {upperBound}");
     Console.WriteLine("=============================");
     Console.WriteLine();
+    // Deklarace a alokace pole v paměti
+    // myRounds[0] = počet ran v 1. kole, myRounds[1] = počet ran ve 2. kole, ...
+    int[] myRounds = new int[n];
 
+    if (volba == 1)
+    {
+        // Ruční zadání – každé kolo načteme a zkontrolujeme rozsah
+        for (int i = 0; i < myRounds.Length; i++)
+        {
+            Console.Write($"Počet ran v {i + 1}. kole: ");
+            int rany;
+            while(!int.TryParse(Console.ReadLine(), out rany) || rany < lowerBound || rany > upperBound)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.Write($"Počet ran musí být celé číslo od {lowerBound} do {upperBound}. Zadejte znovu: ");
+                Console.ResetColor();
+            }
+            myRounds[i] = rany;
+        }
+    }
+    else
+    {
+        // Inicializace generátoru náhodných čísel
+        Random myRandNumb = new Random();
 
+        // Generování náhodných počtů ran a jejich uložení do pole
+        for (int i = 0; i < myRounds.Length; i++)
+        {
+            myRounds[i] = myRandNumb.Next(lowerBound, upperBound + 1);
+        }
+    }
+
+    // Výpis evidence – 5 kol na jeden řádek
+    Console.WriteLine();
+    Console.WriteLine("Evidence golfových kol:");
+    for (int i = 0; i < myRounds.Length; i++)
+    {
+        Console.Write($"{i + 1,3}. kolo: {myRounds[i],3}    ");
+
+        // po každém pátém kole odřádkujeme
+        if ((i + 1) % 5 == 0)
+        {
+            Console.WriteLine();
+        }
+    }
+    Console.WriteLine();
 
 
     // Dotaz směrem k uživateli na opakování
