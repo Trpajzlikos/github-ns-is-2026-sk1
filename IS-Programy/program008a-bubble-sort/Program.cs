@@ -1,4 +1,5 @@
-﻿string again = "a";
+﻿using System.Diagnostics;
+string again = "a";
 
 // Řídící cyklus programu
 // ToLower() převede vstup na malá písmena, takže program pokračuje při zadání "a" i "A"  
@@ -65,6 +66,58 @@ for (int i = 0; i < myRandNumbs.Length; i++)
     Console.Write($"{myRandNumbs[i]};");
 }
 
+//============================================
+//seřazení pole pro bubble sort algoritmus
+//============================================
+
+//proměnné pro algoritmus a analýzu
+long numberCompare = 0; //počet porovnání dvou prvků
+long NumberChange = 0; // počet provedených výměn
+
+// Stopky pro měření času řazení
+// musíme použít systém diagnostics
+Stopwatch myStopwatch = new Stopwatch();
+myStopwatch.Start(); // spustíme stopky
+
+// Vnější cyklus, který určuje počet průchodů tím polem. ( po n čísel stačí n-1 průchodů)
+for (int i = 0; i < n - 1; i++)
+{
+    // Vnitřní cyklus, který porovnává sousední prvky a případně je prohazuje "probublává na konec"
+    // neporcházíme již seřazené prvky("-i")
+    for (int j = 0; j < n - 1 - i; j++)
+    {// pokud levý prvek větší/menší prohodíme je
+
+        if (myRandNumbs[j] > myRandNumbs[j + 1])
+        {
+            // Prohození hodnot pomocí promeěnné (trojúhelníková výměna)
+            int tmp = myRandNumbs[j + 1];
+            myRandNumbs[j + 1] = myRandNumbs[j];
+            myRandNumbs[j] = tmp;
+            numberCompare++; // znázornění počtu porovnání
+            NumberChange++; // znazorněnípočtu výměn
+            
+        }
+    }
+}
+myStopwatch.Stop(); // zastavíme stopky
+ // výpis seřazeného pole
+Console.WriteLine();
+Console.WriteLine();
+Console.WriteLine("==================================");
+Console.WriteLine("Seřazená čísla pomocí algoritmu bubble sort:");
+for (int i = 0; i < n; i++)
+{
+    Console.Write($"{myRandNumbs[i]};");
+}
+
+// Výpis počtu porovnání a výměn
+Console.WriteLine();
+Console.WriteLine("==================================");
+Console.WriteLine($"Analýza algoritmu Bubble sort:");
+Console.WriteLine($"Počet porovnání: {numberCompare}");
+Console.WriteLine($"Počet výměn: {NumberChange}");
+Console.WriteLine($"Čas potřebný na seřazení: {myStopwatch.Elapsed}");
+Console.WriteLine("==================================");
 
 
 
