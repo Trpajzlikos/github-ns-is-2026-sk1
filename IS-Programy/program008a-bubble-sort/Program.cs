@@ -14,7 +14,7 @@ while(again.ToLower() == "a" )
     Console.WriteLine("*************************************");
     Console.WriteLine("** Generátor - Řazení Bubble sort ***");
     Console.WriteLine("*************************************");
-    Console.WriteLine("*********** Tomáš Žižka *************");
+    Console.WriteLine("*********** Natálie Slabá *************");
     Console.WriteLine("*************************************");
     Console.WriteLine();
     Console.WriteLine();
