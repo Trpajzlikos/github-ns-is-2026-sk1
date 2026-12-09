@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿﻿using System.Diagnostics;
+
 string again = "a";
 
 // Řídící cyklus programu
@@ -11,18 +12,18 @@ while(again.ToLower() == "a" )
     
     // Hlavička programu
     Console.WriteLine("*************************************");
-    Console.WriteLine("*******Generátor pseudonáhodných čísel********");
+    Console.WriteLine("** Generátor - Řazení Bubble sort ***");
     Console.WriteLine("*************************************");
-    Console.WriteLine("*********** Natálie Slabá *************");
+    Console.WriteLine("*********** Tomáš Žižka *************");
     Console.WriteLine("*************************************");
     Console.WriteLine();
     Console.WriteLine();
 
-// Počet generovných čísel (větších než 0)
+    // Počet generovaných čísel (větší než nula)
     Console.Write("Zadejte počet generovaných čísel (přirozené číslo): ");
     int n;
     while(!int.TryParse(Console.ReadLine(), out n) || n <= 0) {
-        Console.Write("Nezadali přirozené číslo. Zadejte počet čísel znovu: ");
+        Console.Write("Nezadali jste přirozené číslo. Zadejte počet čísel znovu: ");
     }
 
     // Načtení dolní meze
@@ -33,98 +34,109 @@ while(again.ToLower() == "a" )
     }
 
     // Načtení horní meze
-    Console.Write("Zadejte horní mez (celé číslo větší nebo rovno než dolní mez): ");
+    Console.Write("Zadejte horní mez (celé číslo větší nebo rovno hodnotě dolní meze): ");
     int upperBound;
-    while(!int.TryParse(Console.ReadLine(), out upperBound) || upperBound <= lowerBound) {
-        Console.Write("Nezadali jste celé číslo nebo je horní mez menší než dolní mez. Zadejte horní mez znovu: ");
+    while(!int.TryParse(Console.ReadLine(), out upperBound) || upperBound < lowerBound) {
+        Console.Write("Nezadali jste celé číslo větší nebo rovno hodnotě dolní meze. Zadejte horní mez znovu: ");
     }
 
-
-    // Rekapitulace zadaných hodnot
+    // Rekapitulace zadaných vstupních hodnot
     Console.WriteLine();
     Console.WriteLine("=============================");
-    Console.WriteLine($"Počet čísel: {n}; Dolní mez: {lowerBound}; Horní mez: {upperBound}");
+    Console.WriteLine($"Počet čísel: {n}; Dolní mez: {lowerBound}; Horní mez: {upperBound};");
     Console.WriteLine("=============================");
     Console.WriteLine();
     Console.WriteLine();
 
     // Zde budeme pokračovat konkrétním algoritmem
     
-// Deklarce a alokace pole v paměti
-int[]myRandNumbs = new int [n];
+    // Deklarace a alokace pole v paměti
+    int[] myRandNumbs = new int[n];
 
-// inicislizace generátoru náhodných čísel
-Random myRandNumb = new Random();
-//Random myRandNumb = new Random(50);
+    // Inicializace generátoru nahodných čísel
+    Random myRandNumb = new Random();
+    // Random myRandNumb = new Random(50); 
 
-// Generování náhodných čísel a jejich uložení do pole
-Console.WriteLine("Vygenerovaná pseudonáhodná čísla:");
-for (int i = 0; i < myRandNumbs.Length; i++)
-{
-    //
-    myRandNumbs[i] = myRandNumb.Next(lowerBound, upperBound + 1);
-    Console.Write($"{myRandNumbs[i]};");
-}
+    // Generování náhodných čísel a jejich uložení do pole
+    Console.WriteLine("Vygenerovaná pseudonáhodná čísla: ");
+    for(int i = 0; i < myRandNumbs.Length; i++)
+    {
+        myRandNumbs[i] = myRandNumb.Next(lowerBound, upperBound+1);
+        Console.Write($"{myRandNumbs[i]}; ");
+    }
 
-//============================================
-//seřazení pole pro bubble sort algoritmus
-//============================================
+    // =====================================
+    // Seřazení pole pomocí Bubble sortu
+    // =====================================
 
-//proměnné pro algoritmus a analýzu
-long numberCompare = 0; //počet porovnání dvou prvků
-long NumberChange = 0; // počet provedených výměn
+    // Proměnné pro analýzu toho algoritmu
+    long numberCompare = 0; // Počet porovnání dvou prvků
+    long numberChange = 0;  // Počet provedených výměn (prohození prvků)
 
-// Stopky pro měření času řazení
-// musíme použít systém diagnostics
-Stopwatch myStopwatch = new Stopwatch();
-myStopwatch.Start(); // spustíme stopky
+    // Stopky pro změření reálného času řazení   
+    // musíme použít using System.Diagnostics;
+    Stopwatch myStopwatch = new Stopwatch();
+    myStopwatch.Start();
 
-// Vnější cyklus, který určuje počet průchodů tím polem. ( po n čísel stačí n-1 průchodů)
-for (int i = 0; i < n - 1; i++)
-{
-    // Vnitřní cyklus, který porovnává sousední prvky a případně je prohazuje "probublává na konec"
-    // neporcházíme již seřazené prvky("-i")
-    for (int j = 0; j < n - 1 - i; j++)
-    {// pokud levý prvek větší/menší prohodíme je
+    Console.WriteLine();
+    Console.WriteLine("=======================================================");
+    Console.WriteLine("Provádím řazení pole pomocí Bubble sort algoritmu...");
+    Console.WriteLine("=======================================================");
+    Console.WriteLine();
 
-        if (myRandNumbs[j] > myRandNumbs[j + 1])
+    // Vnější cyklus: určuje počet průchodů polem (pro n prvků stačí n-1 průchodů)
+    for(int i = 0; i < n - 1; i++)
+    {
+        // Vnitřní cyklus: porovnává sousední prvky a "nejvetší/nejmenší" probublává na konec
+        // Neprocházíme již seřazené prvky ("- i")
+        for(int j = 0; j < n - 1 - i; j++)
         {
-            // Prohození hodnot pomocí promeěnné (trojúhelníková výměna)
-            int tmp = myRandNumbs[j + 1];
-            myRandNumbs[j + 1] = myRandNumbs[j];
-            myRandNumbs[j] = tmp;
-            numberCompare++; // znázornění počtu porovnání
-            NumberChange++; // znazorněnípočtu výměn
-            
+            numberCompare++; // Započítáme každé porovnání dvou prvků
+
+            // Pokud je levý prvek větší/menší než pravý, prohodíme je
+            if(myRandNumbs[j] > myRandNumbs[j+1])
+            {
+                // Prohození hodnot pomocí pomocné proměnné (tzv. trojúhelníková výměna)
+                int tmp = myRandNumbs[j+1];
+                myRandNumbs[j+1] = myRandNumbs[j];
+                myRandNumbs[j] = tmp;
+
+                numberChange++; // Započítáme provedenou výměnu
+
+            }
         }
     }
-}
-myStopwatch.Stop(); // zastavíme stopky
- // výpis seřazeného pole
-Console.WriteLine();
-Console.WriteLine();
-Console.WriteLine("==================================");
-Console.WriteLine("Seřazená čísla pomocí algoritmu bubble sort:");
-for (int i = 0; i < n; i++)
-{
-    Console.Write($"{myRandNumbs[i]};");
-}
 
-// Výpis počtu porovnání a výměn
-Console.WriteLine();
-Console.WriteLine("==================================");
-Console.WriteLine($"Analýza algoritmu Bubble sort:");
-Console.WriteLine($"Počet porovnání: {numberCompare}");
-Console.WriteLine($"Počet výměn: {NumberChange}");
-Console.WriteLine($"Čas potřebný na seřazení: {myStopwatch.Elapsed}");
-Console.WriteLine("==================================");
+    myStopwatch.Stop();
+    
+    // Výpis seřazeného pole
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("=======================================================");
+    Console.WriteLine("Seřazená čísla pomocí algoritmu Bubble sort: ");
+    for(int i = 0; i < n; i++)
+    {
+        Console.Write($"{myRandNumbs[i]}; ");
+    }
+    
+
+    // Výpis výsledků analýzy algoritmu
+    // Výpis seřazeného pole
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("=======================================================");
+    Console.WriteLine("Analýza algoritmu Bubble sort:");
+    Console.WriteLine($"Počet porovnání: {numberCompare}");
+    Console.WriteLine($"Počet výměn: {numberChange}");
+    Console.WriteLine($"Čas potřebný na seřazení: {myStopwatch.Elapsed}");
+    Console.WriteLine("=======================================================");
 
 
 
     // Dotaz směrem k uživateli na opakování
     Console.WriteLine();
     Console.WriteLine();
-    Console.WriteLine("Pro opakování programu stislněte klávesu a. Následně potvrďte klávesou Enter. ");
+    Console.WriteLine("Pro opakování programu stiskněte klávesu a. Následně potvrďte klávesou Enter. ");
     Console.WriteLine("Jakokouli jinou klávesou program ukončíte.");
     Console.WriteLine();
     Console.Write("Chcete program spustit znovu? ");
